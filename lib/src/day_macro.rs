@@ -3,6 +3,7 @@ Can be used to write the boilerplate for a test part binary.
 Generates a main function that measures the duration it takes to get the answer, and prints it to std-out.
 Also generates a 1-n test with this format, separated by `,`:
 `(test_name ([raw("test data")] | [("./input-file.txt")]) => expected_result)`
+Input files are resolved relative to the crate root.
 For the following `test_name`s the following default `input-file` is assumed, otherwise you have to specify it:
 ```md
 | test_name | input_file          |
@@ -56,7 +57,9 @@ macro_rules! day_main {
     ($day: literal, $part: expr) => {
         pub fn main() {
             let input = $crate::get_input_file!(answer);
+            let _timer = $crate::PrintTimer::new(stringify!($part));
             let output = $part(input);
+            println!("{output}");
         }
     };
 }
@@ -76,7 +79,7 @@ macro_rules! day_test {
                 $(
                     #[test]
                     fn [< $name _works >]() {
-                        let _timer = lib::PrintTimer::new("");
+                        let _timer = $crate::PrintTimer::new("");
 
                         let result = $part($crate::get_input_file!($name $($raw)?$( $test_file)?));
                         assert_eq!(result, $result);
@@ -90,18 +93,18 @@ macro_rules! day_test {
 #[macro_export]
 macro_rules! get_input_file {
     (test) => {
-        include_str!("test-input.txt")
+        $crate::get_input_file!(_ "test-input.txt")
     };
     (example) => {
-        include_str!("example-input.txt")
+        $crate::get_input_file!(_ "example-input.txt")
     };
     (answer) => {
-        include_str!("input.txt")
+        $crate::get_input_file!(_ "input.txt")
     };
-    ($_:ident raw $raw_test_content:literal) => {
+    ($_:tt raw $raw_test_content:literal) => {
         $raw_test_content
     };
-    ($_:ident $test_file:literal) => {
-        include_str!($test_file)
+    ($_:tt $test_file:literal) => {
+        include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/", $test_file))
     };
 }

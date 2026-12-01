@@ -1,13 +1,9 @@
-# Rust Programming Base Template for new Rust Application code
+# Advent of Code 2026
 
-[YouTube Video](https://www.youtube.com/watch?v=oxx7MmN4Ib0&list=PL7r-PXl6ZPcCIOFaL7nVHXZvBmHNhrh_Q)
+## New day
 
-https://github.com/0atman/noboilerplate/blob/main/scripts/37-functional-rust.md
+1. Copy `day-0` to `day-NN` and set `name = "day-NN"` in its `Cargo.toml`
+2. Put the puzzle input into `input.txt` and the example into `example-input.txt`
+3. Set the day number in `src/bin/part1.rs` (copy it to `part2.rs` for part 2)
 
-Replace "my-app" Project wide with the new Project name and also rename the corresponding Folder.
-
-## Adding a lib
-
-1. Run `cargo new --lib <lib_name>` in the workspace root (it gets added to `members` automatically)
-2. Add it under `[workspace.dependencies]` in the root `Cargo.toml`: `<lib_name> = { path = "<lib_name>" }`
-3. Use it in a crate with `<lib_name>.workspace = true`
+Run with `cargo run -p day-NN --bin part1`, test with `cargo test -p day-NN`.

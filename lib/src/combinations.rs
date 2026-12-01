@@ -10,8 +10,7 @@ impl<T: Copy + Eq> Iterator for CombinationsIterator<T> {
 
     fn next(&mut self) -> Option<Self::Item> {
         let Some(last_combination) = &mut self.last_combination else {
-            self.last_combination =
-                Some([*self.options.first().unwrap()].repeat(self.max_combinations));
+            self.last_combination = Some([self.options[0]].repeat(self.max_combinations));
             return self.last_combination.clone();
         };
 

@@ -129,18 +129,18 @@ impl<T: Clone> Map<T> {
             return;
         };
 
-        *self.get_mut(pos1).unwrap() = val2;
+        self[pos1] = val2;
 
-        *self.get_mut(pos2).unwrap() = val1;
+        self[pos2] = val1;
     }
 }
 
 impl<T> Map<T> {
-    pub const fn columns(&self) -> ColumnsIter<T> {
+    pub const fn columns(&self) -> ColumnsIter<'_, T> {
         ColumnsIter(self, 0)
     }
 
-    pub const fn column_iter(&self, col: usize) -> ColumnIter<T> {
+    pub const fn column_iter(&self, col: usize) -> ColumnIter<'_, T> {
         ColumnIter(self, Pos { x: col, y: 0 })
     }
 
@@ -148,7 +148,7 @@ impl<T> Map<T> {
         self.all_pos_iter().collect()
     }
 
-    pub const fn all_pos_iter(&self) -> AllPosIter<T> {
+    pub const fn all_pos_iter(&self) -> AllPosIter<'_, T> {
         AllPosIter(self, None)
     }
 

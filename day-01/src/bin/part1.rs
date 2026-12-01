@@ -6,7 +6,8 @@ fn part1(input: &str) -> usize {
     let mut set = HashMap::new();
 
     for line in input.lines() {
-        *set.entry(line.parse::<usize>().unwrap()).or_insert(0usize) += 1;
+        *set.entry(line.parse::<usize>().expect("invalid Id in input file"))
+            .or_insert(0usize) += 1;
     }
 
     let mut counts: Vec<_> = set.iter().collect();

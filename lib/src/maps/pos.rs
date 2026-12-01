@@ -15,10 +15,12 @@ impl std::fmt::Debug for Pos {
 }
 
 impl Pos {
+    #[must_use]
     pub const fn new(x: usize, y: usize) -> Self {
         Self { x, y }
     }
 
+    #[must_use]
     pub fn try_add(&self, rhs: &Offset) -> Option<Self> {
         Some(Self {
             x: self.x.checked_add_signed(rhs.x)?,
@@ -26,6 +28,7 @@ impl Pos {
         })
     }
 
+    #[must_use]
     pub fn try_add_consuming(mut self, rhs: Offset) -> Option<Self> {
         self.x = self.x.checked_add_signed(rhs.x)?;
         self.y = self.y.checked_add_signed(rhs.y)?;
@@ -33,6 +36,7 @@ impl Pos {
         Some(self)
     }
 
+    #[must_use]
     pub fn try_add_in_map(&self, map: &Map, rhs: &Offset) -> Option<Self> {
         let pos = self.try_add(rhs)?;
 

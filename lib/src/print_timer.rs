@@ -3,6 +3,7 @@ use std::time::SystemTime;
 pub struct PrintTimer(SystemTime, String);
 
 impl PrintTimer {
+    #[must_use]
     pub fn new(label: &str) -> Self {
         Self(SystemTime::now(), label.to_string())
     }

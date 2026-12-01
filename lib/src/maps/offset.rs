@@ -18,18 +18,22 @@ impl Mul<isize> for Offset {
 }
 
 impl Offset {
+    #[must_use]
     pub const fn new(x: isize, y: isize) -> Self {
         Self { x, y }
     }
 
+    #[must_use]
     pub const fn x(x: isize) -> Self {
         Self { x, y: 0 }
     }
 
+    #[must_use]
     pub const fn y(y: isize) -> Self {
         Self { x: 0, y }
     }
 
+    #[must_use]
     pub const fn abs_distance(&self) -> usize {
         self.x.unsigned_abs() + self.y.unsigned_abs()
     }

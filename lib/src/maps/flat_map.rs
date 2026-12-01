@@ -15,7 +15,7 @@ impl From<FlatMap> for Map {
             rows: val
                 .elements
                 .chunks(val.width)
-                .map(|row| row.to_vec())
+                .map(<[char]>::to_vec)
                 .collect(),
         }
     }
@@ -23,11 +23,13 @@ impl From<FlatMap> for Map {
 
 impl FlatMap {
     #[inline(always)]
+    #[must_use]
     pub const fn get_index(&self, pos: &Pos) -> usize {
         (pos.y * self.width) + pos.x
     }
 
     #[inline]
+    #[must_use]
     pub const fn get_pos(&self, index: usize) -> Pos {
         Pos {
             x: index % self.width,

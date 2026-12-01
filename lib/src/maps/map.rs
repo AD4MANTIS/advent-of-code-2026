@@ -38,7 +38,7 @@ impl<T> IndexMut<&Pos> for Map<T> {
 
 impl<T: Display + Debug> std::fmt::Debug for Map<T> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        for row in self.rows.iter() {
+        for row in &self.rows {
             if f.alternate() {
                 f.write_str(
                     &(row
@@ -49,7 +49,7 @@ impl<T: Display + Debug> std::fmt::Debug for Map<T> {
                         + "\n"),
                 )?;
             } else {
-                f.write_fmt(format_args!("{:?}\n", row))?;
+                f.write_fmt(format_args!("{row:?}\n"))?;
             }
         }
 
@@ -58,14 +58,17 @@ impl<T: Display + Debug> std::fmt::Debug for Map<T> {
 }
 
 impl<T> Map<T> {
+    #[must_use]
     pub fn width(&self) -> usize {
         self.rows[0].len()
     }
 
+    #[must_use]
     pub fn height(&self) -> usize {
         self.rows.len()
     }
 
+    #[must_use]
     pub fn get(&self, pos: &Pos) -> Option<&T> {
         self.rows.get(pos.y)?.get(pos.x)
     }
@@ -76,6 +79,7 @@ impl<T> Map<T> {
 }
 
 impl<T: Eq> Map<T> {
+    #[must_use]
     pub fn get_all_continues_areas(&self) -> Vec<Vec<Pos>> {
         let mut areas = Vec::<Vec<Pos>>::new();
         let mut all_visited_pos = HashSet::<Pos>::with_capacity(self.width() * self.height());
@@ -136,18 +140,22 @@ impl<T: Clone> Map<T> {
 }
 
 impl<T> Map<T> {
+    #[must_use]
     pub const fn columns(&self) -> ColumnsIter<'_, T> {
         ColumnsIter(self, 0)
     }
 
+    #[must_use]
     pub const fn column_iter(&self, col: usize) -> ColumnIter<'_, T> {
         ColumnIter(self, Pos { x: col, y: 0 })
     }
 
+    #[must_use]
     pub fn all_pos(&self) -> Vec<Pos> {
         self.all_pos_iter().collect()
     }
 
+    #[must_use]
     pub const fn all_pos_iter(&self) -> AllPosIter<'_, T> {
         AllPosIter(self, None)
     }
@@ -179,7 +187,7 @@ impl<T> Iterator for AllPosIter<'_, T> {
                 }
             }
             None => self.1 = Some(Pos::default()),
-        };
+        }
 
         self.1.clone()
     }
@@ -222,6 +230,7 @@ impl<'a, T: Copy> Iterator for ColumnsIter<'a, T> {
 }
 
 impl<T: Default + Clone> Map<T> {
+    #[must_use]
     pub fn with_size(x: usize, y: usize) -> Self {
         let row = (0..x).map(|_| T::default()).collect::<Vec<_>>();
         Self {

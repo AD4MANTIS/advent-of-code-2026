@@ -12,16 +12,17 @@ pub enum Direction {
 impl Hash for Direction {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
         (match self {
-            Direction::Top => 1,
-            Direction::Left => 2,
-            Direction::Right => 3,
-            Direction::Bottom => 4,
+            Self::Top => 1,
+            Self::Left => 2,
+            Self::Right => 3,
+            Self::Bottom => 4,
         })
         .hash(state);
     }
 }
 
 impl Direction {
+    #[must_use]
     pub const fn to_offset(self) -> Offset {
         match self {
             Self::Top => Offset::y(-1),
@@ -31,15 +32,17 @@ impl Direction {
         }
     }
 
-    pub const fn all_directions() -> [Direction; 4] {
+    #[must_use]
+    pub const fn all_directions() -> [Self; 4] {
         [
-            Direction::Top,
-            Direction::Left,
-            Direction::Bottom,
-            Direction::Right,
+            Self::Top,
+            Self::Left,
+            Self::Bottom,
+            Self::Right,
         ]
     }
 
+    #[must_use]
     pub fn all_directions_with_diagonals() -> [Offset; 8] {
         [
             Self::Left.to_offset(),
@@ -53,6 +56,7 @@ impl Direction {
         ]
     }
 
+    #[must_use]
     pub const fn turn_right(self) -> Self {
         match self {
             Self::Top => Self::Right,
@@ -62,6 +66,7 @@ impl Direction {
         }
     }
 
+    #[must_use]
     pub const fn turn_left(self) -> Self {
         match self {
             Self::Top => Self::Left,

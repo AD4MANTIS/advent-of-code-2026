@@ -34,12 +34,7 @@ impl Direction {
 
     #[must_use]
     pub const fn all_directions() -> [Self; 4] {
-        [
-            Self::Top,
-            Self::Left,
-            Self::Bottom,
-            Self::Right,
-        ]
+        [Self::Top, Self::Left, Self::Bottom, Self::Right]
     }
 
     #[must_use]

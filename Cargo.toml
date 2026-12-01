@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+
+package.authors = ["AD4MANTIS"]
+package.version = "0.1.0"
+package.edition = "2024"
+package.rust-version = "1.85"
+
+members = ["day-*"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+pedantic = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+enum_glob_use = "forbid"
+unwrap_used = "deny"
+
+[workspace.dependencies]
+lib = { path = "lib" }
+thiserror = "2"
+color-eyre = { version = "0.6", default-features = false }

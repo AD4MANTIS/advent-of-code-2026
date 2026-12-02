@@ -50,7 +50,7 @@ struct Waypoints {
 }
 
 impl Waypoints {
-    fn new() -> Waypoints {
+    fn new() -> Self {
         Self {
             waypoints: Box::new(
                 iter::repeat("roygbv".chars().map(Waypoint::from))
@@ -66,6 +66,6 @@ impl Waypoints {
     fn next(&mut self) -> Waypoint {
         self.steps += 1;
 
-        self.waypoints.next().unwrap()
+        self.waypoints.next().expect("repeat iterator never ends")
     }
 }

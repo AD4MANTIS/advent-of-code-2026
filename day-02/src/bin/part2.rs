@@ -1,10 +1,10 @@
 use std::iter;
 
 lib::day!(0, part2,
-    example => 16,
-    test1 raw("roygbv") => 11,
-    test2 raw("vbgyor") => 30,
-    test3 raw("vvvvvv") => 35,
+    test1 raw("rybryb")=> 32,
+    test2 raw("vrvbvg")=> 33,
+    test3 raw("groovyyoyo")=> 55,
+    test4 raw("roygbvroygbvroygbv")=> 103
 );
 
 #[derive(PartialEq, Eq)]

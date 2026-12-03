@@ -100,6 +100,6 @@ mod flat_map_tests {
                 ],
             }),
             get_test_map()
-        )
+        );
     }
 }

@@ -130,7 +130,7 @@ mod position_tests {
         let pos1 = Pos { x: 1, y: 3 };
         let offset = Offset::new(5, -1);
 
-        let result = pos1.try_add_consuming(offset);
+        let result = pos1.try_add_consuming(&offset);
 
         assert_eq!(result, Some(Pos { x: 6, y: 2 }));
     }
@@ -143,7 +143,7 @@ mod position_tests {
         };
         let offset = Offset::new(1, 0);
 
-        let result = pos1.try_add_consuming(offset);
+        let result = pos1.try_add_consuming(&offset);
 
         assert_eq!(
             result,
@@ -162,7 +162,7 @@ mod position_tests {
         };
         let offset = Offset::new(1, 2);
 
-        let result = pos1.try_add_consuming(offset);
+        let result = pos1.try_add_consuming(&offset);
 
         assert_eq!(result, None);
     }

@@ -1,20 +1,23 @@
 use std::iter;
 
+use lib::ToVec;
+
 lib::day!(0, part2,
     test1 raw("rybryb")=> 32,
     test2 raw("vrvbvg")=> 33,
     test3 raw("groovyyoyo")=> 55,
-    test4 raw("roygbvroygbvroygbv")=> 103
+    test4 raw("roygbvroygbvroygbv")=> 103,
+    answer => 6013
 );
 
-#[derive(PartialEq, Eq)]
+#[derive(PartialEq, Eq, PartialOrd, Ord)]
 enum Waypoint {
     Red,
-    Orange,
-    Yellow,
-    Green,
-    Blue,
     Violet,
+    Blue,
+    Green,
+    Yellow,
+    Orange,
 }
 
 impl From<char> for Waypoint {
@@ -32,11 +35,12 @@ impl From<char> for Waypoint {
 }
 
 fn part2(input: &str) -> usize {
-    let program = input.chars().map(Waypoint::from);
+    let mut program = input.chars().map(Waypoint::from).to_vec();
+    program.sort();
 
     let mut waypoints = Waypoints::new();
 
-    for next_waypoint in program {
+    for next_waypoint in program.into_iter() {
         while next_waypoint != waypoints.next() {}
     }
 

@@ -1,5 +1,3 @@
-use std::{ops::Add, str::FromStr};
-
 use lib::maps::{
     offset::Offset,
     prelude::{Map, Pos},
@@ -66,7 +64,8 @@ lib::day!(0, part1,
 #####
 #####
 #####
-#####") => 30
+#####") => 30,
+    answer => 300
 );
 
 fn part1(input: &str) -> usize {
@@ -74,35 +73,12 @@ fn part1(input: &str) -> usize {
 
     let max_size = map.width().max(map.height()) as isize;
 
-    (0..map.height())
-        .flat_map(|row| (0..map.width()).map(move |col| Pos { x: col, y: row }))
-        // .filter(|pos| map.get(pos) == Some(&'#'))
-        .map(|pos| {
-            (1..max_size)
-                .filter(|length| {
-                    let length = *length;
-
-                    [
-                        pos.try_add(&Offset::x(length)),
-                        pos.try_add(&Offset::y(length)),
-                        pos.try_add(&Offset {
-                            x: length,
-                            y: length,
-                        }),
-                    ]
-                    .into_iter()
-                    .all(|pos| pos.is_some_and(|pos| map.get(&pos) == Some(&'#')))
-                })
-                .count()
-        })
-        .sum()
-
     //     (0..map.height())
     //         .flat_map(|row| (0..map.width()).map(move |col| Pos { x: col, y: row }))
     //         // .filter(|pos| map.get(pos) == Some(&'#'))
-    //         .flat_map(|pos| {
+    //         .map(|pos| {
     //             (1..max_size)
-    //                 .map(|length| {
+    //                 .filter(|length| {
     //                     let length = *length;
     //
     //                     [
@@ -113,8 +89,32 @@ fn part1(input: &str) -> usize {
     //                             y: length,
     //                         }),
     //                     ]
+    //                     .into_iter()
+    //                     .all(|pos| pos.is_some_and(|pos| map.get(&pos) == Some(&'#')))
     //                 })
     //                 .count()
     //         })
     //         .sum()
+
+    (0..map.height())
+        .flat_map(|row| (0..map.width()).map(move |col| Pos { x: col, y: row }))
+        // .filter(|pos| map.get(pos) == Some(&'#'))
+        .flat_map(|pos| {
+            (1..max_size).map(move |length| {
+                [
+                    Some(pos.clone()),
+                    pos.try_add(&Offset::x(length)),
+                    pos.try_add(&Offset::y(length)),
+                    pos.try_add(&Offset {
+                        x: length,
+                        y: length,
+                    }),
+                ]
+            })
+        })
+        .filter(|pos| {
+            pos.iter()
+                .all(|pos| pos.as_ref().is_some_and(|pos| map.get(&pos) == Some(&'#')))
+        })
+        .count()
 }

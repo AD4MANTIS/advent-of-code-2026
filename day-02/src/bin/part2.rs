@@ -40,7 +40,7 @@ fn part2(input: &str) -> usize {
 
     let mut waypoints = Waypoints::new();
 
-    for next_waypoint in program.into_iter() {
+    for next_waypoint in program {
         while next_waypoint != waypoints.next() {}
     }
 

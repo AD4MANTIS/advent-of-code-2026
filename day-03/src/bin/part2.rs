@@ -70,22 +70,21 @@ fn part2(input: &str) -> usize {
                 let pos = pos.clone();
                 (0..length).map(move |offset| {
                     [
-                        pos.try_add(&Offset::x(offset)).unwrap(),
+                        pos.try_add(&Offset::x(offset)),
                         pos.try_add(&Offset {
                             x: length,
                             y: offset,
-                        })
-                        .unwrap(),
-                        pos.try_add(&Offset::y(length - offset)).unwrap(),
+                        }),
+                        pos.try_add(&Offset::y(length - offset)),
                         pos.try_add(&Offset {
                             x: length - offset,
                             y: length,
-                        })
-                        .unwrap(),
+                        }),
                     ]
+                    .map(Option::unwrap)
                 })
             })
         })
-        .filter(|pos| pos.iter().all(|pos| map.get(&pos) == Some(&'#')))
+        .filter(|pos| pos.iter().all(|pos| map.get(pos) == Some(&'#')))
         .count()
 }

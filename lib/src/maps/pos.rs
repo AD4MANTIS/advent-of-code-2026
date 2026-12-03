@@ -29,7 +29,7 @@ impl Pos {
     }
 
     #[must_use]
-    pub fn try_add_consuming(mut self, rhs: Offset) -> Option<Self> {
+    pub fn try_add_consuming(mut self, rhs: &Offset) -> Option<Self> {
         self.x = self.x.checked_add_signed(rhs.x)?;
         self.y = self.y.checked_add_signed(rhs.y)?;
 

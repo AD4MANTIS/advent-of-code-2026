@@ -24,7 +24,6 @@ impl<T: Copy> Map<T> {
 impl<T> Index<&Pos> for Map<T> {
     type Output = T;
 
-    #[inline(always)]
     fn index(&self, pos: &Pos) -> &Self::Output {
         &self.rows[pos.y][pos.x]
     }
@@ -90,7 +89,7 @@ impl<T: Eq> Map<T> {
             }
 
             let mut positions_in_area = Vec::new();
-            self._get_continuas_areas(pos, &mut all_visited_pos, &mut positions_in_area);
+            self.get_continuas_areas(pos, &mut all_visited_pos, &mut positions_in_area);
 
             all_visited_pos.extend(positions_in_area.clone());
             areas.push(positions_in_area);
@@ -99,7 +98,7 @@ impl<T: Eq> Map<T> {
         areas
     }
 
-    fn _get_continuas_areas(
+    fn get_continuas_areas(
         &self,
         start_pos: Pos,
         visited_pos: &mut HashSet<Pos>,
@@ -114,7 +113,7 @@ impl<T: Eq> Map<T> {
         for direction in Direction::all_directions() {
             if let Some(next_pos) = start_pos.try_add(&direction.to_offset()) {
                 if self.get(&next_pos) == Some(item) {
-                    self._get_continuas_areas(next_pos, visited_pos, positions_in_area);
+                    self.get_continuas_areas(next_pos, visited_pos, positions_in_area);
                 }
             }
         }
@@ -209,7 +208,7 @@ impl<T: Copy> Iterator for ColumnIter<'_, T> {
     fn next(&mut self) -> Option<Self::Item> {
         let current = self.0.get(&self.1)?;
 
-        self.1 = self.1.clone().try_add_consuming(Offset::y(1))?;
+        self.1 = self.1.clone().try_add_consuming(&Offset::y(1))?;
 
         Some(*current)
     }

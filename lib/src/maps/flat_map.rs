@@ -22,7 +22,6 @@ impl From<FlatMap> for Map {
 }
 
 impl FlatMap {
-    #[inline(always)]
     #[must_use]
     pub const fn get_index(&self, pos: &Pos) -> usize {
         (pos.y * self.width) + pos.x
@@ -58,14 +57,12 @@ impl From<Map> for FlatMap {
 impl Index<&Pos> for FlatMap {
     type Output = char;
 
-    #[inline(always)]
     fn index(&self, pos: &Pos) -> &Self::Output {
         &self.elements[self.get_index(pos)]
     }
 }
 
 impl IndexMut<&Pos> for FlatMap {
-    #[inline(always)]
     fn index_mut(&mut self, pos: &Pos) -> &mut Self::Output {
         let get_index = self.get_index(pos);
         &mut self.elements[get_index]

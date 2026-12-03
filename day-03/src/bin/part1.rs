@@ -114,7 +114,7 @@ fn part1(input: &str) -> usize {
         })
         .filter(|pos| {
             pos.iter()
-                .all(|pos| pos.as_ref().is_some_and(|pos| map.get(&pos) == Some(&'#')))
+                .all(|pos| pos.as_ref().is_some_and(|pos| map.get(pos) == Some(&'#')))
         })
         .count()
 }

@@ -4,7 +4,7 @@ resolver = "3"
 package.authors = ["AD4MANTIS"]
 package.version = "0.1.0"
 package.edition = "2024"
-package.rust-version = "1.85"
+package.rust-version = "1.88"
 
 members = ["lib", "day-*"]
 

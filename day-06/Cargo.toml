@@ -1,0 +1,12 @@
+[package]
+name = "day-06"
+authors.workspace = true
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lib.workspace = true

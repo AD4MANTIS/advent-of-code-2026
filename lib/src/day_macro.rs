@@ -59,7 +59,7 @@ macro_rules! day_main {
             let input = $crate::get_input_file!(answer);
             let _timer = $crate::PrintTimer::new(stringify!($part));
             let output = $part(input);
-            println!("{output}");
+            println!("{output:?}");
         }
     };
 }

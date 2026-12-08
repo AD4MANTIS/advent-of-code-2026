@@ -41,13 +41,13 @@ impl Direction {
     pub fn all_directions_with_diagonals() -> [Offset; 8] {
         [
             Self::Left.to_offset(),
-            Self::Left.to_offset() + Self::Top.to_offset(),
+            Self::Left.to_offset() + &Self::Top.to_offset(),
             Self::Top.to_offset(),
-            Self::Top.to_offset() + Self::Right.to_offset(),
+            Self::Top.to_offset() + &Self::Right.to_offset(),
             Self::Right.to_offset(),
-            Self::Right.to_offset() + Self::Bottom.to_offset(),
+            Self::Right.to_offset() + &Self::Bottom.to_offset(),
             Self::Bottom.to_offset(),
-            Self::Bottom.to_offset() + Self::Left.to_offset(),
+            Self::Bottom.to_offset() + &Self::Left.to_offset(),
         ]
     }
 

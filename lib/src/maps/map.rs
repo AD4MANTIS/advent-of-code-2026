@@ -63,7 +63,7 @@ impl<T> Map<T> {
     }
 
     #[must_use]
-    pub fn height(&self) -> usize {
+    pub const fn height(&self) -> usize {
         self.rows.len()
     }
 
@@ -111,10 +111,10 @@ impl<T: Eq> Map<T> {
         let item = &self[&start_pos];
 
         for direction in Direction::all_directions() {
-            if let Some(next_pos) = start_pos.try_add(&direction.to_offset()) {
-                if self.get(&next_pos) == Some(item) {
-                    self.get_continuas_areas(next_pos, visited_pos, positions_in_area);
-                }
+            if let Some(next_pos) = start_pos.try_add(&direction.to_offset())
+                && self.get(&next_pos) == Some(item)
+            {
+                self.get_continuas_areas(next_pos, visited_pos, positions_in_area);
             }
         }
 

@@ -3,7 +3,7 @@ use lib::maps::{
     prelude::{Map, Pos},
 };
 
-lib::day!(0, part2,
+lib::day!(03, part2,
     example2_1 raw(
 ".#...
 ....#

@@ -4,7 +4,7 @@ use lib::{ToVec, combinations::CombinationsIter};
 
 use day_05::Button;
 
-lib::day!(0, part1,
+lib::day!(05, part1,
     example => 4268,
     answer => 26802
 );

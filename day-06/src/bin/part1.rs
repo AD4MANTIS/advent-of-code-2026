@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 
 use lib::ToVec;
 
-lib::day!(0, part1,
+lib::day!(06, part1,
     example => 6,
     answer => 854
 );

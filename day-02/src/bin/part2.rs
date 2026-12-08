@@ -2,7 +2,7 @@ use std::iter;
 
 use lib::ToVec;
 
-lib::day!(0, part2,
+lib::day!(02, part2,
     test1 raw("rybryb")=> 32,
     test2 raw("vrvbvg")=> 33,
     test3 raw("groovyyoyo")=> 55,

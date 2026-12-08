@@ -1,6 +1,6 @@
 use std::iter;
 
-lib::day!(0, part1,
+lib::day!(02, part1,
     example => 16,
     test1 raw("roygbv") => 11,
     test2 raw("vbgyor") => 30,

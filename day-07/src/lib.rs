@@ -2,6 +2,7 @@ use std::{collections::HashMap, str::FromStr};
 
 use lib::maps::offset::Offset;
 
+#[derive(Clone)]
 pub enum LocationInstruction {
     At(Offset),
     From { location: String, offset: Offset },

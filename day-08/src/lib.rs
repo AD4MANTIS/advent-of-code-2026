@@ -1,3 +1,5 @@
+use std::fmt::Write;
+
 use lib::ToVec;
 
 pub struct Input {
@@ -26,15 +28,24 @@ pub fn parse_input(input: &str) -> Option<Input> {
 #[must_use]
 pub fn generate_password(mut input: Input) -> String {
     input.start -= 1;
-    let mut pw = input.seed;
 
+    let min_seed_length = input.start + input.length;
+    let mut seed = input.seed;
+    seed.reserve(min_seed_length);
+
+    extend_seed(&mut seed, min_seed_length);
+
+    seed[input.start..min_seed_length].to_string()
+}
+
+fn extend_seed(seed: &mut String, length: usize) {
     for n in 0.. {
-        pw += &pw[n..=(n + n)].chars().rev().collect::<String>();
+        let new = seed[n..=(n + n)].chars().rev().collect::<String>();
 
-        if pw.len() > input.start + input.length {
+        let _ = write!(seed, "{new}");
+
+        if seed.len() > length {
             break;
         }
     }
-
-    pw[input.start..(input.start + input.length)].to_string()
 }
